@@ -5943,8 +5943,13 @@ else
                 name = L["Option_Hide"],
                 type = "execute",
                 func = function(info)
-                    for i = 1, info.handler.maxArenaOpponents do
-                        info.handler["arena" .. i]:OnEvent("PLAYER_ENTERING_WORLD")
+                    local handler = info.handler
+                    handler.testMode = nil
+                    if handler.TestTitle then
+                        handler.TestTitle:Hide()
+                    end
+                    for i = 1, handler.maxArenaOpponents do
+                        handler["arena" .. i]:OnEvent("PLAYER_ENTERING_WORLD")
                     end
                 end,
                 width = "half",

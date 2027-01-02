@@ -1498,6 +1498,9 @@ function sArenaMixin:Test()
                 if frame.WidgetOverlay.arenaTargetText then
                     frame.WidgetOverlay.arenaTargetText:Hide()
                 end
+                if not self:IsInArena() then
+                    frame:UpdateVisible()
+                end
             end
             self:RefreshAllAuraHighlights()
             self:RefreshPetFrames()
